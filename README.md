@@ -15,7 +15,7 @@ Salma Alsalem · Haneen AlQaboos
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/salma-alsalem/ISE571-Green-Waste-Routing/blob/main/ISE571_Group12_GreenWasteRouting.ipynb)
 
-[**Notebook**](ISE571_Group12_GreenWasteRouting.ipynb) · [**Interactive map**](https://raw.githack.com/salma-alsalem/ISE571-Green-Waste-Routing/main/maps/dammam_routes.html) · [**Open in Colab**](https://colab.research.google.com/github/salma-alsalem/ISE571-Green-Waste-Routing/blob/main/ISE571_Group12_GreenWasteRouting.ipynb)
+[**Notebook**](ISE571_Group12_GreenWasteRouting.ipynb) · [**Interactive map**](https://salma-alsalem.github.io/ISE571-Green-Waste-Routing/maps/dammam_routes.html) · [**Open in Colab**](https://colab.research.google.com/github/salma-alsalem/ISE571-Green-Waste-Routing/blob/main/ISE571_Group12_GreenWasteRouting.ipynb)
 
 <img src="figs/trucks_day.gif" width="560" alt="Animated trucks collecting waste in Dammam, Al-Khobar and Dhahran">
 
@@ -79,7 +79,7 @@ The cheapest plan is not the greenest: a truck that drives the long haul to the 
 
 <p align="center"><img src="figs/routes_map.png" width="900" alt="Cheapest plan on a normal day and on a match day"></p>
 
-👉 **[Open the interactive map](https://raw.githack.com/salma-alsalem/ISE571-Green-Waste-Routing/main/maps/dammam_routes.html)**. You can zoom into the real streets, switch between the cheapest, greenest and match-day plans, watch the animated route direction, and click any collection point or district.
+👉 **[Open the interactive map](https://salma-alsalem.github.io/ISE571-Green-Waste-Routing/maps/dammam_routes.html)**. You can zoom into the real streets, switch between the cheapest, greenest and match-day plans, watch the animated route direction, and click any collection point or district.
 
 ## 🧠 Algorithms
 
