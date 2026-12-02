@@ -3,3 +3,4 @@ scipy>=1.10
 matplotlib>=3.7
 pandas>=2.0
 pymoo>=0.6
+folium>=0.15

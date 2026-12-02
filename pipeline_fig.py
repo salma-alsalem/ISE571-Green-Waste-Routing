@@ -1,0 +1,30 @@
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+fig, ax = plt.subplots(figsize=(12, 4.6), dpi=150); ax.axis('off'); ax.set_xlim(0, 12); ax.set_ylim(0, 4.6)
+def box(x, y, w, h, title, sub, fc, ec):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.04,rounding_size=0.12", fc=fc, ec=ec, lw=1.4))
+    ax.text(x + w/2, y + h*0.66, title, ha='center', va='center', fontsize=9.5, fontweight='bold', color='#222')
+    ax.text(x + w/2, y + h*0.3, sub, ha='center', va='center', fontsize=7.5, color='#444')
+def arrow(x1, y1, x2, y2):
+    ax.annotate('', xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle='-|>', lw=1.4, color='#555'))
+def frame(x, y, w, h, label, ec):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.15", fc='none', ec=ec, lw=1.2, ls='--'))
+    ax.text(x + w/2, y + h + 0.12, label, ha='center', fontsize=10.5, fontweight='bold', color=ec)
+B, G, O, P = ('#e7f0fd', '#257de0'), ('#e6f7ef', '#2f9e44'), ('#fff1e6', '#e8590c'), ('#f3ecfd', '#7048e8')
+frame(0.15, 0.25, 3.3, 3.85, '1  Public data', B[1])
+box(0.35, 2.95, 2.9, 0.95, 'Lan et al. (2022) dataset', '3000 sites, 3 depots, 3 facilities (GitHub)', *B)
+box(0.35, 1.85, 2.9, 0.95, 'Saudi districts (open data)', '144 district polygons: Dammam, Khobar, Dhahran', *B)
+box(0.35, 0.45, 2.9, 1.25, 'GASTAT 2022 census\n+ landfill location', 'population per city; Dammam MSW landfill\n(Al Khaldi et al., 2021)', *B)
+frame(3.85, 0.25, 2.5, 3.85, '2  Model', G[1])
+box(4.0, 2.55, 2.2, 1.35, 'Instances', 'L100, L200 (Lan)\nDMM + match day (Dammam)', *G)
+box(4.0, 0.45, 2.2, 1.85, 'Bi-objective M3CVRP', 'Z1 = cost (SAR)\nZ2 = load-dependent CO2 (kg)\ngiant-tour decoder\n+ unloading threshold θ', *G)
+frame(6.75, 0.25, 2.5, 3.85, '3  Bio-inspired search', O[1])
+box(6.9, 2.55, 2.2, 1.35, 'Evolution', 'NSGA-II\nA-NSGA-II (1/5 rule,\nself-adaptive θ)', *O)
+box(6.9, 0.45, 2.2, 1.85, 'Ant colony', 'multi-objective ACS\nA-ACS: ρ(t), β(t), r0 trigger\nA-ACS-r0\n+ 2-opt memetic step', *O)
+frame(9.65, 0.25, 2.2, 3.85, '4  Results', P[1])
+box(9.8, 2.55, 1.9, 1.35, 'Pareto fronts', 'hypervolume, 250 runs\nMann-Whitney tests', *P)
+box(9.8, 0.45, 1.9, 1.85, 'Route maps', 'cheapest vs greenest\nmatch-day plan\nanimated trucks', *P)
+for y in (3.4, 2.3, 1.05): arrow(3.3, y, 3.95, 2.0 if y < 2 else 3.2)
+arrow(6.25, 3.2, 6.85, 3.2); arrow(6.25, 1.35, 6.85, 1.35); arrow(5.1, 2.5, 5.1, 2.35)
+arrow(9.15, 3.2, 9.75, 3.2); arrow(9.15, 1.35, 9.75, 1.35)
+plt.tight_layout(); plt.savefig('figs/pipeline.png', bbox_inches='tight')
