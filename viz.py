@@ -139,8 +139,13 @@ def folium_map(inst, plans, path=None, gj=None):
     import folium
     from folium.plugins import AntPath, Fullscreen, MiniMap
     gj = gj or load_districts()
-    m = folium.Map(location=[26.36, 50.07], zoom_start=11, tiles="CartoDB positron", control_scale=True)
-    folium.TileLayer("OpenStreetMap", name="OpenStreetMap").add_to(m)
+    m = folium.Map(location=[26.36, 50.07], zoom_start=11, tiles=None, control_scale=True)
+    # Esri tiles need no key and work inside Colab/Jupyter (the OpenStreetMap tile server blocks embedded maps)
+    esri = "https://server.arcgisonline.com/ArcGIS/rest/services/{}/MapServer/tile/{{z}}/{{y}}/{{x}}"
+    attr = "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, USGS, NGA, OpenStreetMap contributors"
+    folium.TileLayer(esri.format("World_Street_Map"), attr=attr, name="Streets (Esri)", show=True).add_to(m)
+    folium.TileLayer(esri.format("Canvas/World_Light_Gray_Base"), attr=attr, name="Light grey (Esri)", show=False).add_to(m)
+    folium.TileLayer(esri.format("World_Imagery"), attr=attr, name="Satellite (Esri)", show=False).add_to(m)
     folium.GeoJson(gj, name="Districts", style_function=lambda f: {
         "fillColor": {"Dammam": "#4c6ef5", "Al-Khobar": "#2f9e44", "Dhahran": "#e8590c"}.get(f["properties"]["city"], "#999"),
         "color": "#666", "weight": 0.6, "fillOpacity": 0.08},
@@ -174,7 +179,8 @@ def folium_map(inst, plans, path=None, gj=None):
     folium.Marker(STADIUM, tooltip="Aramco Stadium (AFC Asian Cup 2027)",
                   icon=folium.Icon(color="purple", icon="futbol", prefix="fa")).add_to(m)
     folium.LayerControl(collapsed=False).add_to(m)
-    Fullscreen().add_to(m); MiniMap(toggle_display=True).add_to(m)
+    Fullscreen().add_to(m)
+    MiniMap(tile_layer=folium.TileLayer(esri.format("World_Street_Map"), attr=attr), toggle_display=True).add_to(m)
     title = ('<div style="position:fixed;top:10px;left:50px;z-index:9999;background:white;padding:6px 12px;'
              'border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font:14px sans-serif">'
              '<b>Green waste collection routing: Dammam, Al-Khobar, Dhahran</b><br>'
