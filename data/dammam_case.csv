@@ -1,0 +1,205 @@
+id,kind,city,district,lat,lng,q_kg,service_s
+0,depot,Dammam,(assumed depot),26.398887,50.065076,0.0,0.0
+1,depot,Al-Khobar,(assumed depot),26.224339,50.177805,0.0,0.0
+2,depot,Dhahran,(assumed depot),26.324969,50.128163,0.0,0.0
+3,facility,Dammam,Dammam MSW landfill,26.16,49.86,0.0,0.0
+4,site,Dammam,Al Basatin Dist.,26.394369,50.120723,550.8,240.0
+5,site,Dammam,Al Maha Dist.,26.504751,49.93561,550.8,240.0
+6,site,Dammam,Al Amal Dist.,26.3404,50.015656,367.2,180.0
+7,site,Dammam,As Saif Dist.,26.391043,50.212652,1101.6,420.0
+8,site,Dammam,Badr Dist.,26.405968,50.025232,1101.6,420.0
+9,site,Dammam,Al Fursan Dist.,26.339363,49.962475,1101.6,420.0
+10,site,Dammam,Al Khalidiyah Ash Shamaliyah Dist.,26.420084,50.152991,367.2,180.0
+11,site,Dammam,Al Matar Dist.,26.377678,49.932537,918.0,360.0
+12,site,Dammam,Al Hadabah Dist.,26.344592,49.941471,734.4,300.0
+13,site,Dammam,Ash Shati Ash Sharqi Dist.,26.472783,50.128838,918.0,360.0
+14,site,Dammam,Badr Dist.,26.407983,50.017782,918.0,360.0
+15,site,Dammam,Uhud Dist.,26.410755,50.052364,367.2,180.0
+16,site,Dammam,As Sinaiyah Dist.,26.45134,50.037133,550.8,240.0
+17,site,Dammam,Al Kuthriah Dist.,26.442339,50.048979,367.2,180.0
+18,site,Dammam,Ar Rakah Ash Shamaliyah Dist.,26.378865,50.192861,918.0,360.0
+19,site,Dammam,Al Faisaliyah Dist.,26.398066,50.066524,1101.6,420.0
+20,site,Dammam,Al Jud Dist.,26.277618,50.016141,550.8,240.0
+21,site,Dammam,Al Hadabah Dist.,26.339657,49.930844,367.2,180.0
+22,site,Dammam,Al Wahah Dist.,26.372968,50.09601,367.2,180.0
+23,site,Dammam,Al Jud Dist.,26.321478,50.036962,918.0,360.0
+24,site,Dammam,Dahiyat Al Malik Fahd Dist.,26.390759,49.998613,550.8,240.0
+25,site,Dammam,Az Zuhur Dist.,26.455078,50.08235,918.0,360.0
+26,site,Dammam,Al Aziziyah Dist.,26.459425,50.07382,1101.6,420.0
+27,site,Dammam,Al Athir Dist.,26.437213,50.056829,1101.6,420.0
+28,site,Dammam,Al Fanar Dist.,26.414978,50.215167,734.4,300.0
+29,site,Dammam,An Nawras Dist.,26.418665,50.184663,1101.6,420.0
+30,site,Dammam,Al Badi Dist.,26.450774,50.115784,734.4,300.0
+31,site,Dammam,Al Iskan Al Janubi Dist.,26.324222,49.985704,367.2,180.0
+32,site,Dammam,Al Basatin Dist.,26.390724,50.122636,1101.6,420.0
+33,site,Dammam,An Nawras Dist.,26.408195,50.179958,734.4,300.0
+34,site,Dammam,Ash Shifa Dist.,26.422121,50.114594,1101.6,420.0
+35,site,Dammam,As Sinaiyah Dist.,26.439536,50.021954,550.8,240.0
+36,site,Dammam,Al Khalidiyah Ash Shamaliyah Dist.,26.421306,50.13421,918.0,360.0
+37,site,Dammam,Dahiyat Al Malik Fahd Dist.,26.437876,49.987696,918.0,360.0
+38,site,Dammam,Al Khalidiyah Al Janubiyah Dist.,26.385209,50.162648,1101.6,420.0
+39,site,Dammam,Dahiyat Al Malik Fahd Dist.,26.424234,50.008011,918.0,360.0
+40,site,Dammam,Al Qadisiyah Dist.,26.420799,50.07298,734.4,300.0
+41,site,Dammam,Al Khalidiyah Ash Shamaliyah Dist.,26.423658,50.14324,1101.6,420.0
+42,site,Dammam,Al Matar Dist.,26.398398,49.9486,550.8,240.0
+43,site,Dammam,As Salam Dist.,26.452025,50.101134,918.0,360.0
+44,site,Dammam,Uhud Dist.,26.424701,50.044692,367.2,180.0
+45,site,Dammam,Al Maha Dist.,26.487544,49.939795,550.8,240.0
+46,site,Dammam,Ar Rakah Ash Shamaliyah Dist.,26.366976,50.200855,550.8,240.0
+47,site,Dammam,Al Matar Dist.,26.363321,49.947297,1101.6,420.0
+48,site,Dammam,Al Hussam Dist.,26.37799,50.174034,1101.6,420.0
+49,site,Dammam,Al Anwar Dist.,26.373864,50.007207,734.4,300.0
+50,site,Dammam,Ad Dabab Dist.,26.4122,50.05874,1101.6,420.0
+51,site,Dammam,Al Faisaliyah Dist.,26.393434,50.053805,550.8,240.0
+52,site,Dammam,Ar Rakah Ash Shamaliyah Dist.,26.369852,50.195326,734.4,300.0
+53,site,Dammam,Al Fursan Dist.,26.352381,49.968604,734.4,300.0
+54,site,Dammam,Ar Rayyan Dist.,26.400022,50.093334,734.4,300.0
+55,site,Dammam,Al Muhammadiyah Dist.,26.450141,50.05754,734.4,300.0
+56,site,Dammam,Al Nakhil Dist.,26.434649,50.085226,1101.6,420.0
+57,site,Dammam,At Tubayshi Dist.,26.42961,50.120105,734.4,300.0
+58,site,Dammam,Ar Rawdah Dist.,26.4082,50.07225,550.8,240.0
+59,site,Dammam,An Nur Dist.,26.432281,50.020692,1101.6,420.0
+60,site,Dammam,Al Matar Dist.,26.400825,49.947012,1101.6,420.0
+61,site,Dammam,Al Adamah Dist.,26.437888,50.10144,918.0,360.0
+62,site,Dammam,Al Jud Dist.,26.294674,50.024093,550.8,240.0
+63,site,Dammam,Al Jawharah Dist.,26.464407,50.079629,1101.6,420.0
+64,site,Dammam,Al Muhammadiyah Dist.,26.446847,50.056679,734.4,300.0
+65,site,Dammam,Al Hussam Dist.,26.37338,50.17655,918.0,360.0
+66,site,Dammam,Al Naseem Dist.,26.459588,50.157312,367.2,180.0
+67,site,Dammam,An Nur Dist.,26.430306,50.032533,918.0,360.0
+68,site,Dammam,Qasr Al Khalij Dist.,26.355254,50.13681,734.4,300.0
+69,site,Dammam,As Saif Dist.,26.389116,50.217606,734.4,300.0
+70,site,Dammam,As Safa Dist.,26.390771,50.17982,367.2,180.0
+71,site,Dammam,Ad Dabab Dist.,26.433938,50.045867,367.2,180.0
+72,site,Dammam,Al Jud Dist.,26.297661,50.028023,1101.6,420.0
+73,site,Dammam,Dahiyat Al Malik Fahd Dist.,26.417289,50.001128,918.0,360.0
+74,site,Dammam,Al Naseem Dist.,26.467149,50.156527,367.2,180.0
+75,site,Dammam,Badr Dist.,26.398576,50.026458,918.0,360.0
+76,site,Dammam,Al Fursan Dist.,26.366711,49.963726,367.2,180.0
+77,site,Dammam,Al Naseem Dist.,26.457784,50.175666,550.8,240.0
+78,site,Dammam,Al Manar Dist.,26.391545,50.045049,734.4,300.0
+79,site,Dammam,Al Matar Dist.,26.392963,49.946283,734.4,300.0
+80,site,Dammam,Al Urubah Dist.,26.348401,49.996009,367.2,180.0
+81,site,Dammam,An Nada Dist.,26.370633,50.070422,367.2,180.0
+82,site,Dammam,Al Itisalat Dist.,26.411726,50.085703,1101.6,420.0
+83,site,Dammam,An Nur Dist.,26.429512,50.031196,550.8,240.0
+84,site,Dammam,Dahiyat Al Malik Fahd Dist.,26.402188,49.994356,367.2,180.0
+85,site,Dammam,Al Iskan Al Janubi Dist.,26.32559,50.001831,367.2,180.0
+86,site,Dammam,Al Faisaliyah Dist.,26.404057,50.061205,1101.6,420.0
+87,site,Dammam,An Nahdah Dist.,26.373175,50.144407,918.0,360.0
+88,site,Dammam,Al Maha Dist.,26.495492,49.942498,734.4,300.0
+89,site,Dammam,Al Hussam Dist.,26.373262,50.17581,734.4,300.0
+90,site,Dammam,Al Itisalat Dist.,26.410229,50.0893,550.8,240.0
+91,site,Dammam,Ghirnatah Dist.,26.427129,50.075106,550.8,240.0
+92,site,Dammam,As Safa Dist.,26.387358,50.185744,1101.6,420.0
+93,site,Dammam,As Saif Dist.,26.384085,50.202954,918.0,360.0
+94,site,Dammam,Al Fanar Dist.,26.402561,50.183684,918.0,360.0
+95,site,Dammam,Al Fursan Dist.,26.344415,49.957497,734.4,300.0
+96,site,Dammam,Ash Shati Ash Sharqi Dist.,26.466107,50.130872,550.8,240.0
+97,site,Dammam,Al Faisaliyah Dist.,26.407435,50.068295,734.4,300.0
+98,site,Dammam,Ar Rawdah Dist.,26.408024,50.077087,550.8,240.0
+99,site,Dammam,Al Anwar Dist.,26.363125,50.008654,550.8,240.0
+100,site,Dammam,An Nasriyah Dist.,26.424565,50.117111,1101.6,420.0
+101,site,Dammam,Ghirnatah Dist.,26.423726,50.073336,367.2,180.0
+102,site,Dammam,Al Fanar Dist.,26.40656,50.197466,734.4,300.0
+103,site,Dammam,Al Manar Dist.,26.380471,50.052861,1101.6,420.0
+104,site,Dammam,Al Jud Dist.,26.313791,50.023167,550.8,240.0
+105,site,Dammam,Al Naseem Dist.,26.448374,50.163583,734.4,300.0
+106,site,Dammam,An Nuzhah Dist.,26.400199,50.1102,918.0,360.0
+107,site,Dammam,An Nawras Dist.,26.405935,50.17992,1101.6,420.0
+108,site,Dammam,Al Fursan Dist.,26.343965,49.960334,1101.6,420.0
+109,site,Dammam,Taibah Dist.,26.371208,50.058561,734.4,300.0
+110,site,Dammam,Al Jawharah Dist.,26.459058,50.081862,1101.6,420.0
+111,site,Dammam,Al Khalidiyah Al Janubiyah Dist.,26.392818,50.167253,550.8,240.0
+112,site,Dammam,Al Jamiyin Dist.,26.385149,50.10183,734.4,300.0
+113,site,Dammam,An Nawras Dist.,26.425867,50.208031,367.2,180.0
+114,site,Dammam,Al Anwar Dist.,26.375575,50.01368,1101.6,420.0
+115,site,Dammam,An Nada Dist.,26.379222,50.075021,550.8,240.0
+116,site,Dammam,An Nur Dist.,26.436618,50.029725,550.8,240.0
+117,site,Dammam,Al Iskan Al Janubi Dist.,26.324266,49.998187,918.0,360.0
+118,site,Dammam,Al Khalidiyah Ash Shamaliyah Dist.,26.420864,50.143012,367.2,180.0
+119,site,Dammam,Al Anwar Dist.,26.354261,50.018869,367.2,180.0
+120,site,Dammam,Al Hadabah Dist.,26.337551,49.936655,367.2,180.0
+121,site,Dammam,An Nur Dist.,26.42828,50.01947,1101.6,420.0
+122,site,Dammam,An Nuzhah Dist.,26.38615,50.104929,1101.6,420.0
+123,site,Dammam,Al Hadabah Dist.,26.337284,49.925273,550.8,240.0
+124,site,Dammam,Al Khalidiyah Ash Shamaliyah Dist.,26.416383,50.146622,734.4,300.0
+125,site,Dammam,Al Basatin Dist.,26.397866,50.128672,367.2,180.0
+126,site,Dammam,Al Hadabah Dist.,26.340722,49.947823,918.0,360.0
+127,site,Dammam,Ar Rakah Ash Shamaliyah Dist.,26.364488,50.200363,367.2,180.0
+128,site,Dammam,Ash Shulah Dist.,26.338278,50.067324,918.0,360.0
+129,site,Dammam,As Saif Dist.,26.387253,50.196073,1101.6,420.0
+130,site,Dammam,Dahiyat Al Malik Fahd Dist.,26.37936,49.998302,550.8,240.0
+131,site,Al-Khobar,Ash Sheraa Dist.,26.157003,50.136466,1101.6,420.0
+132,site,Al-Khobar,Al Kawthar Dist.,26.148622,50.112246,734.4,300.0
+133,site,Al-Khobar,Ath Thuqbah Dist.,26.269121,50.197858,734.4,300.0
+134,site,Al-Khobar,Al Buhayrah Dist.,26.205165,50.174619,550.8,240.0
+135,site,Al-Khobar,Al Aqiq Dist.,26.108279,50.137116,1101.6,420.0
+136,site,Al-Khobar,Ash Sheraa Dist.,26.170146,50.140197,734.4,300.0
+137,site,Al-Khobar,Al Amwaj Dist.,26.14018,50.148737,367.2,180.0
+138,site,Al-Khobar,Ishbiliya Dist.,26.217392,50.213651,734.4,300.0
+139,site,Al-Khobar,Al Khubar Al Janubiyah Dist.,26.275018,50.206601,918.0,360.0
+140,site,Al-Khobar,Ash Sheraa Dist.,26.165794,50.154881,1101.6,420.0
+141,site,Al-Khobar,Al Kurnaish Dist.,26.328289,50.218809,918.0,360.0
+142,site,Al-Khobar,Madinat Al Ummal Dist.,26.299117,50.208439,367.2,180.0
+143,site,Al-Khobar,Ash Sheraa Dist.,26.158255,50.146259,1101.6,420.0
+144,site,Al-Khobar,Al Amwaj Dist.,26.139281,50.141094,550.8,240.0
+145,site,Al-Khobar,Ar Rakah Al Janubiyah Dist.,26.350822,50.198637,918.0,360.0
+146,site,Al-Khobar,Ishbiliya Dist.,26.19585,50.216045,918.0,360.0
+147,site,Al-Khobar,Al Aqiq Dist.,26.083403,50.150104,367.2,180.0
+148,site,Al-Khobar,Al Jisr Dist.,26.211388,50.207574,550.8,240.0
+149,site,Al-Khobar,Al Hizam Adh Dhahabi Dist.,26.313395,50.194679,1101.6,420.0
+150,site,Al-Khobar,Al Hamra Dist.,26.222793,50.200427,734.4,300.0
+151,site,Al-Khobar,Ishbiliya Dist.,26.195382,50.215131,918.0,360.0
+152,site,Al-Khobar,As Sawari Dist.,26.189821,50.141973,550.8,240.0
+153,site,Al-Khobar,Al Buhayrah Dist.,26.191063,50.181284,367.2,180.0
+154,site,Al-Khobar,At Taawun Dist.,26.223941,50.186972,918.0,360.0
+155,site,Al-Khobar,Al Amwaj Dist.,26.132206,50.152231,734.4,300.0
+156,site,Al-Khobar,Al Murjan Dist.,26.103001,50.11692,367.2,180.0
+157,site,Al-Khobar,At Taawun Dist.,26.228863,50.186769,1101.6,420.0
+158,site,Al-Khobar,Qurtubah Dist.,26.347828,50.185868,734.4,300.0
+159,site,Al-Khobar,Madinat Al Ummal Dist.,26.286195,50.201638,550.8,240.0
+160,site,Al-Khobar,Al Lulu Dist.,26.131445,50.140999,1101.6,420.0
+161,site,Al-Khobar,Al Murjan Dist.,26.134417,50.117908,550.8,240.0
+162,site,Al-Khobar,At Tahliyah Dist.,26.155951,50.189519,734.4,300.0
+163,site,Al-Khobar,Ath Thuqbah Dist.,26.262645,50.194382,367.2,180.0
+164,site,Al-Khobar,Al Aqrabiyah Dist.,26.304442,50.189622,734.4,300.0
+165,site,Al-Khobar,Al Bahar Dist.,26.360625,50.225205,550.8,240.0
+166,site,Al-Khobar,Al Murjan Dist.,26.101649,50.116221,918.0,360.0
+167,site,Al-Khobar,Ibn Sina Dist.,26.247691,50.207119,1101.6,420.0
+168,site,Al-Khobar,Madinat Al Ummal Dist.,26.299758,50.207158,550.8,240.0
+169,site,Al-Khobar,Al Kurnaish Dist.,26.321715,50.220402,734.4,300.0
+170,site,Al-Khobar,As Sahil Dist.,26.240404,50.217051,367.2,180.0
+171,site,Al-Khobar,Al Aqiq Dist.,26.094269,50.155883,734.4,300.0
+172,site,Al-Khobar,Sports City,26.351989,50.183219,918.0,360.0
+173,site,Al-Khobar,Ar Rakah Al Janubiyah Dist.,26.355406,50.205279,1101.6,420.0
+174,site,Al-Khobar,Al Olaya Dist.,26.298915,50.17026,734.4,300.0
+175,site,Al-Khobar,As Sadafah Dist.,26.368045,50.218325,1101.6,420.0
+176,site,Al-Khobar,Al Aqiq Dist.,26.100796,50.129681,734.4,300.0
+177,site,Al-Khobar,At Taawun Dist.,26.224887,50.184365,550.8,240.0
+178,site,Al-Khobar,Al Amwaj Dist.,26.136187,50.150561,1101.6,420.0
+179,site,Al-Khobar,Ath Thuqbah Dist.,26.274236,50.189598,367.2,180.0
+180,site,Al-Khobar,Al Amwaj Dist.,26.152034,50.138243,734.4,300.0
+181,site,Al-Khobar,At Tahliyah Dist.,26.168055,50.200746,1101.6,420.0
+182,site,Al-Khobar,Al Murjan Dist.,26.135866,50.099142,550.8,240.0
+183,site,Al-Khobar,Al Khubar Ash Shamaliyah Dist.,26.291879,50.211411,1101.6,420.0
+184,site,Al-Khobar,Al Bahar Dist.,26.346753,50.227817,367.2,180.0
+185,site,Al-Khobar,Ar Raja Dist.,26.17644,50.133497,367.2,180.0
+186,site,Al-Khobar,Al Kurnaish Dist.,26.288186,50.220696,1101.6,420.0
+187,site,Al-Khobar,Madinat Al Ummal Dist.,26.284491,50.199141,550.8,240.0
+188,site,Al-Khobar,Ar Rakah Al Janubiyah Dist.,26.342329,50.201824,550.8,240.0
+189,site,Al-Khobar,Al Andalus Dist.,26.322225,50.181688,734.4,300.0
+190,site,Al-Khobar,At Tahliyah Dist.,26.18467,50.188392,918.0,360.0
+191,site,Dhahran,Al Haras Al Watani Dist.,26.371155,50.155916,550.8,240.0
+192,site,Dhahran,Ajyal,26.267026,50.062427,734.4,300.0
+193,site,Dhahran,Ad Dawhah Ash Shamaliyah Dist.,26.337775,50.169629,367.2,180.0
+194,site,Dhahran,Gharb Adh Dhahran Dist.,26.305486,50.123654,918.0,360.0
+195,site,Dhahran,Al Jamiah Dist.,26.345051,50.138165,367.2,180.0
+196,site,Dhahran,Ajyal,26.24468,50.054548,1101.6,420.0
+197,site,Dhahran,Al Haras Al Watani Dist.,26.347634,50.166823,918.0,360.0
+198,site,Dhahran,Al Qashlah Dist.,26.371814,50.173093,550.8,240.0
+199,site,Dhahran,Ajyal,26.247314,50.057224,1101.6,420.0
+200,site,Dhahran,Hajr Dist.,26.349192,50.11836,1101.6,420.0
+201,site,Dhahran,Ad Dawhah Al Janubiyah Dist.,26.332288,50.178003,734.4,300.0
+202,site,Dhahran,Ad Danah Ash Shamaliyah Dist.,26.337483,50.136503,734.4,300.0
+203,site,Dhahran,Ajyal,26.23911,50.062833,550.8,240.0
