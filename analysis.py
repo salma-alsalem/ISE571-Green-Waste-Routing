@@ -7,6 +7,7 @@ import matplotlib
 if "ipykernel" not in sys.modules:
     matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 from pymoo.indicators.hv import HV
 from scipy.stats import mannwhitneyu
 
@@ -16,6 +17,14 @@ KEY = {"NSGA-II": ("NSGA-II", "base"), "A-NSGA-II": ("A-NSGA-II", "base"), "ACS"
 COL = {"NSGA-II": "#257de0", "A-NSGA-II": "#f47230", "ACS": "#00b894", "A-ACS": "#f2a600", "A-ACS-r0": "#ee7fac"}
 MRK = {"NSGA-II": "o", "A-NSGA-II": "s", "ACS": "^", "A-ACS": "D", "A-ACS-r0": "v"}
 EVALS = {"NSGA-II": 60, "A-NSGA-II": 60, "ACS": 30, "A-ACS": 30, "A-ACS-r0": 30}
+
+
+HV_BOUNDS = {  # (ideal, nadir) per instance, frozen from the first 250 runs so new variants do not shift HV
+    'L100': ([3790.096302, 818.681543], [4009.819348, 1010.044266]),
+    'L200': ([4571.941662, 1383.051711], [4688.845, 1590.403684]),
+    'DMM': ([14722.994732, 4876.718858], [15078.503313, 5085.126894]),
+    'DMMEV': ([16475.454929, 5648.304349], [16686.876516, 5824.688478]),
+}
 
 
 def runs_of(R, inst, a):
@@ -34,6 +43,10 @@ def load(res_dir="res"):
 
 
 def bounds(R, inst):
+    """Normalisation bounds for HV (frozen for the reported instances)."""
+    if inst in HV_BOUNDS:
+        lo, hi = HV_BOUNDS[inst]
+        return np.array(lo), np.array(hi)
     F = np.vstack([r["F"] for k, v in R.items() if k[0] == inst for r in v])
     return F.min(0), F.max(0)
 
@@ -154,3 +167,97 @@ def load_packed(path_or_url="results/results.pkl.gz"):
         return defaultdict(list, pickle.load(gzip.GzipFile(fileobj=io.BytesIO(data))))
     with gzip.open(path_or_url, "rb") as f:
         return defaultdict(list, pickle.load(f))
+
+
+# ---------------- Table V: vanilla vs. adaptive versions v1-v4 ----------------
+VERSIONS = [
+    ("NSGA-II", [("vanilla (fixed $p_m$, $\\theta$)", "NSGA-II", "base"),
+                 ("v1: $p_m$ decay + 1/5 rule", "A-NSGA-II", "pm_only"),
+                 ("v2: self-adaptive $\\sigma_\\theta$", "A-NSGA-II", "theta_only"),
+                 ("v3: all rules (A-NSGA-II)", "A-NSGA-II", "base"),
+                 ("v4: Q-learning (QL-NSGA-II)", "A-NSGA-II", "ql")]),
+    ("ACS", [("vanilla (fixed $\\rho,\\beta,r_0$)", "ACS", "base"),
+             ("v1: $\\rho(t)$ and $\\beta(t)$", "A-ACS", "time_only"),
+             ("v2: $r_0$ trigger (A-ACS-r0)", "A-ACS", "r0_only"),
+             ("v3: all rules (A-ACS)", "A-ACS", "base"),
+             ("v4: Q-learning (QL-ACS)", "A-ACS", "ql")]),
+]
+INSTS = ["L100", "L200", "DMM"]
+
+
+def version_table(R):
+    """Returns {(family, label, inst): (mean HV, std HV, n runs, p vs vanilla)}."""
+    out = {}
+    for inst in INSTS:
+        ideal, nadir = bounds(R, inst)
+        for fam, rows in VERSIONS:
+            base = None
+            for i, (lab, algo, tag) in enumerate(rows):
+                runs = R.get((inst, algo, tag), [])
+                if not runs:
+                    continue
+                h = np.array([hv_of(r["F"], ideal, nadir) for r in runs])
+                if i == 0:
+                    base = h
+                p = mannwhitneyu(h, base, alternative="two-sided").pvalue if i and base is not None else None
+                out[(fam, lab, inst)] = (h.mean(), h.std(), len(h), p)
+    return out
+
+
+def print_version_table(T):
+    for fam, rows in VERSIONS:
+        print(f"\n{fam}")
+        for lab, _, _ in rows:
+            cells = []
+            for inst in INSTS:
+                v = T.get((fam, lab, inst))
+                if v is None:
+                    cells.append(f"{'-':>22s}")
+                    continue
+                m, s, n, p = v
+                cells.append(f"{m:.3f}±{s:.3f} n={n:2d} " + (f"p={p:.3f}" if p is not None else "       "))
+            print(f"  {lab[:34]:34s} " + " | ".join(cells))
+
+
+# ---------------- Fig. 3: parameter trajectories ----------------
+def traj(runs, evals_per_step, smooth=1):
+    H = np.array([[h[3] for h in r["hist"]] for r in runs])
+    m = H.mean(0)
+    if smooth > 1:      # centred moving average, edges padded with the end values
+        p = np.pad(m, smooth // 2, mode="edge")
+        m = np.convolve(p, np.ones(smooth) / smooth, mode="valid")
+    x = (np.arange(len(m)) + 1) * evals_per_step
+    return x, m
+
+
+def fig_adapt(R, inst="DMM", out=None):
+    fig, ax = plt.subplots(1, 2, figsize=(3.5, 1.35))
+    a = ax[0]
+    for algo, tag, lab, col, sm in [("NSGA-II", "base", "vanilla", "#257de0", 1),
+                                    ("A-NSGA-II", "base", "rules (v3)", "#f47230", 1),
+                                    ("A-NSGA-II", "ql", "Q-learning (v4)", "#7b3fb5", 9)]:
+        runs = R.get((inst, algo, tag), [])
+        if runs:
+            x, m = traj(runs, 60, sm)
+            a.plot(x, m, color=col, lw=1.1, label=lab)
+    a.set_title("(a) NSGA-II: $p_m$", fontsize=7)
+    a.set_xlabel("evaluations", fontsize=6)
+    b = ax[1]
+    for algo, tag, lab, col, sm in [("ACS", "base", "vanilla", "#00b894", 1),
+                                    ("A-ACS", "r0_only", "trigger (v2)", "#ee7fac", 1),
+                                    ("A-ACS", "ql", "Q-learning (v4)", "#7b3fb5", 9)]:
+        runs = R.get((inst, algo, tag), [])
+        if runs:
+            x, m = traj(runs, 30, sm)
+            b.plot(x, m, color=col, lw=1.1, label=lab)
+    b.set_title("(b) ACS: $r_0$", fontsize=7)
+    b.set_xlabel("evaluations", fontsize=6)
+    for z in ax:
+        z.tick_params(labelsize=5.5)
+        z.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v/1000:g}k"))
+    ax[0].legend(fontsize=5, frameon=False, loc="lower left")
+    ax[1].legend(fontsize=5, frameon=False, loc="center right", bbox_to_anchor=(1.0, 0.7))
+    fig.tight_layout(pad=0.3, w_pad=0.8)
+    if out:
+        fig.savefig(out, bbox_inches="tight")
+    return fig
