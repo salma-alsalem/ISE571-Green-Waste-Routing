@@ -32,6 +32,10 @@ The problem is a multi-depot, multi-trip, multi-disposal-facility capacitated VR
 | ACS | ant colony system (ant foraging) | vanilla | fixed $\\rho$, $\\beta$, $r_0$ |
 | A-ACS | ant colony system (ant foraging) | adaptive | exponential $\\rho(t)$ + linear $\\beta(t)$ + performance-triggered $r_0$ |
 | A-ACS-r0 | ant colony system (ant foraging) | adaptive | performance-triggered $r_0$ only (kept after the ablation study) |
+| QL-NSGA-II | genetic algorithm (evolution) | adaptive (v4) | **Q-learning** agent chooses $p_m$ each generation |
+| QL-ACS | ant colony system (ant foraging) | adaptive (v4) | **Q-learning** agent chooses $r_0$ each iteration |
+
+Section 9 compares every family as **vanilla, v1, v2, v3 (all hand-made rules) and v4 (Q-learning)**.
 """)
 
 md("""
@@ -57,8 +61,8 @@ md("""
 3. All data come from public URLs:
    - the Lan *et al.* dataset, from its authors' GitHub;
    - the Dammam case instance, from this repository.
-4. **`RERUN = False` (default):** the notebook loads the stored results of all 250 runs and rebuilds every table and figure in about a minute.
-5. **`RERUN = True`:** the notebook reruns all experiments, which takes about 4–5 h on Colab. Every run is seeded, so you get the same numbers.
+4. **`RERUN = False` (default):** the notebook loads the stored results of all 345 runs and rebuilds every table and figure in about a minute.
+5. **`RERUN = True`:** the notebook reruns all experiments, which takes about 5–6 h on Colab. Every run is seeded, so you get the same numbers.
 """)
 
 # ---------------------------------------------------------------- 0 setup
@@ -100,7 +104,7 @@ import wcvrp, algos, dammam, analysis                 # project modules (see the
 from wcvrp import Instance, decode, evaluate, check, P
 from algos import nsga2, acs
 
-RERUN = False        # False = load the stored 250 runs (1 min); True = rerun every experiment (about 4-5 h)
+RERUN = False        # False = load the stored 345 runs (1 min); True = rerun every experiment (about 5-6 h)
 print('ready, working directory:', os.getcwd())
 """)
 
@@ -268,6 +272,30 @@ The ACS uses two heuristics:
 - $\\eta^2 = \\eta^1 (1 + \\tilde q_j / d^F_j)$, which prefers heavy sites close to a facility, so the truck carries their load only a short way.
 
 **A-ACS-r0** keeps only the last adaptive line.
+
+### Algorithm 3: Q-learning parameter control (v4: QL-NSGA-II and QL-ACS)
+The rules above are written by hand. Version v4 replaces them by a small Q-learning agent that *learns* which parameter value to use, in the same way as the adaptive GA with Q-learning shown in class.
+```
+input: actions pm in {0.05, 0.1, 0.2, 0.4, 0.6}   (ACS: r0 in {0.5, 0.7, 0.9, 0.98})
+       alpha = 0.1 (learning rate), gamma = 0.9 (discount), epsilon = 0.2 (exploration)
+Q(s, a) <- 0 for 8 states s = (stagnation 0, 1, 2, 3+) x (first / second half of the run)
+for each generation of Algorithm 1 (iteration of Algorithm 2):
+    a <- random action with prob. epsilon, else argmax_a Q(s, a);   pm (or r0) <- a
+    run the vanilla lines once
+    r  <- share of offspring (ants) that enter the first front (archive)      # reward
+    s' <- (iterations since best Z1 + Z2 last improved, phase of the run)     # next state
+    Q(s, a) <- Q(s, a) + alpha [ r + gamma max_a' Q(s', a') - Q(s, a) ];   s <- s'
+```
+
+**The versions we compare** (Section 9):
+
+| Version | NSGA-II family | ACS family |
+|---|---|---|
+| vanilla | fixed $p_m$, $\\theta$ | fixed $\\rho$, $\\beta$, $r_0$ |
+| v1 | $p_m$ decay + 1/5 rule | $\\rho(t)$ and $\\beta(t)$ |
+| v2 | self-adaptive $\\sigma_\\theta$ | $r_0$ trigger (A-ACS-r0) |
+| v3 | all rules (A-NSGA-II) | all rules (A-ACS) |
+| v4 | Q-learning (QL-NSGA-II) | Q-learning (QL-ACS) |
 """)
 
 # ---------------------------------------------------------------- 5 demo
@@ -286,7 +314,9 @@ demo = {}
 for name, fn, kw in [('NSGA-II',   nsga2, dict(pop=60, gens=40)),                   # vanilla GA
                      ('A-NSGA-II', nsga2, dict(pop=60, gens=40, adaptive=True)),    # adaptive GA
                      ('ACS',       acs,   dict(ants=30, iters=80)),                 # vanilla ant colony
-                     ('A-ACS',     acs,   dict(ants=30, iters=80, adaptive=True))]: # adaptive ant colony
+                     ('A-ACS',     acs,   dict(ants=30, iters=80, adaptive=True)),   # adaptive ant colony
+                     ('QL-NSGA-II', nsga2, dict(pop=60, gens=40, ql=True)),         # Q-learning controls pm
+                     ('QL-ACS',    acs,   dict(ants=30, iters=80, ql=True))]:       # Q-learning controls r0
     r = fn(L100, seed=0, **kw); demo[name] = r                                      # r['F'] = Pareto front (Z1, Z2)
     print(f"{name:10s} |PF|={len(r['F']):2d}  min Z1={r['F'][:,0].min():7.0f}  min Z2={r['F'][:,1].min():6.0f}  time={r['time']:.0f}s")
 """)
@@ -300,13 +330,14 @@ md("""
 
 **Runs.**
 - 10 independent runs (seeds 0–9) per algorithm on L100, L200 and DMM;
-- 5 runs per setting for the parameter study, the ablation and the match-day scenario.
+- 10 runs per instance for the Q-learning versions (v4);
+- 5 runs per setting for the parameter study, the ablation, the single-rule versions (v1, v2) and the match-day scenario.
 
-That gives 250 runs in total. With `RERUN = False`, the cell loads them from `results/results.pkl.gz`.
+That gives 345 runs in total. With `RERUN = False`, the cell loads them from `results/results.pkl.gz`.
 """)
 code(f"""
 if RERUN:   # rerun everything with the seeded runner, then store the results
-    subprocess.run([sys.executable, 'exp.py', 'main', 'sweep', 'ablation', 'dmm', 'event', 'acsr0'], check=True)
+    subprocess.run([sys.executable, 'exp.py', 'main', 'sweep', 'ablation', 'dmm', 'event', 'acsr0', 'v123', 'ql'], check=True)
     R = analysis.load('res'); analysis.pack(R)
 else:       # load the stored runs (local copy, or the public URL if the file is missing)
     path = 'results/results.pkl.gz'
@@ -364,76 +395,57 @@ plt.tight_layout(); plt.show()
 
 # ---------------------------------------------------------------- 9 vanilla vs adaptive
 md("""
-## 9. Vanilla vs. adaptive comparison
-This section compares each adaptive version with its vanilla version, using the same instances, seeds and budget. It has three parts:
-1. **Table:** the change in mean HV, the Mann–Whitney p-value, and the HV standard deviation, vanilla → adaptive. This is Table V of the paper.
-2. **Bar chart:** the mean HV ± std of every algorithm on each instance.
-3. **Parameter trajectories:** how the adaptive rules actually moved the parameters during one run. The vanilla versions keep them flat.
+## 9. Vanilla vs. adaptive versions (Table IV and Fig. 2 of the paper)
+This section compares every adaptive version with its vanilla version, using the same instances, seeds and budget of 12,000 evaluations:
+- **v1, v2:** one hand-made rule at a time;
+- **v3:** all hand-made rules together (A-NSGA-II, A-ACS);
+- **v4:** Q-learning chooses the parameter (Algorithm 3).
+
+It has three parts:
+1. **Table:** mean HV ± std of every version, and the Mann–Whitney p-value against the vanilla version. This is Table IV of the paper.
+2. **Bar chart:** the same numbers as a picture.
+3. **Parameter trajectories:** how each version moved its parameter during the run (Fig. 2 of the paper). The vanilla versions keep it flat.
 """)
 code("""
-from scipy.stats import mannwhitneyu
-ideal_nadir = {inst: analysis.bounds(R, inst) for inst in ['L100', 'L200', 'DMM']}
-def hv_runs(inst, algo):
-    # normalised hypervolume of every run of one algorithm on one instance
-    lo, hi = ideal_nadir[inst]
-    return np.array([analysis.hv_of(r['F'], lo, hi) for r in analysis.runs_of(R, inst, algo)])
-
-pairs = [('A-NSGA-II', 'NSGA-II'), ('A-ACS', 'ACS'), ('A-ACS-r0', 'ACS')]   # (adaptive, vanilla)
-rows = []
-for ad, va in pairs:
-    for inst in ['L100', 'L200', 'DMM']:
-        a, v = hv_runs(inst, ad), hv_runs(inst, va)
-        rows.append(dict(comparison=f'{ad} vs {va}', instance=inst,
-                         HV_vanilla=v.mean(), HV_adaptive=a.mean(),
-                         change_pct=100 * (a.mean() / v.mean() - 1),               # + means adaptive is better
-                         p_value=mannwhitneyu(a, v, alternative='two-sided').pvalue,
-                         std_vanilla=v.std(), std_adaptive=a.std()))
-va_table = pd.DataFrame(rows).round(3)
+T5 = analysis.version_table(R)        # {(family, version, instance): (mean HV, std HV, runs, p vs vanilla)}
+rows = [dict(family=f, version=v, instance=i, HV_mean=m, HV_std=s, runs=n, p_vs_vanilla=p)
+        for (f, v, i), (m, s, n, p) in T5.items()]
+va_table = pd.DataFrame(rows).pivot_table(index=['family', 'version'], columns='instance',
+                                          values=['HV_mean', 'HV_std', 'p_vs_vanilla'], sort=False).round(3)
 va_table
 """)
 code("""
-# mean HV +/- std of every algorithm, grouped by instance (vanilla = solid, adaptive = hatched)
-algos_ = ['NSGA-II', 'A-NSGA-II', 'ACS', 'A-ACS', 'A-ACS-r0']
-fig, ax = plt.subplots(figsize=(10, 3.8))
-w = 0.16
-for j, a in enumerate(algos_):
-    m = [hv_runs(i, a).mean() for i in ['L100', 'L200', 'DMM']]
-    s = [hv_runs(i, a).std() for i in ['L100', 'L200', 'DMM']]
-    ax.bar(np.arange(3) + (j - 2) * w, m, w, yerr=s, capsize=3, label=a, color=analysis.COL[a],
-           hatch='//' if a.startswith('A-') else None, edgecolor='white')
-ax.set_xticks(range(3)); ax.set_xticklabels(['L100', 'L200', 'DMM'])
-ax.set_ylabel('hypervolume (higher is better)'); ax.set_title('Vanilla vs. adaptive: mean HV over 10 runs')
-ax.legend(ncol=5, fontsize=8, frameon=False); plt.tight_layout(); plt.show()
+# mean HV +/- std of every version, grouped by instance (vanilla = solid, adaptive = hatched)
+fig, axs = plt.subplots(1, 2, figsize=(13, 3.6), sharey=True)
+for ax, (fam, rows_) in zip(axs, analysis.VERSIONS):
+    w = 0.16
+    for j, (lab, algo, tag) in enumerate(rows_):
+        m = [T5.get((fam, lab, i), (np.nan,) * 4)[0] for i in analysis.INSTS]
+        s = [T5.get((fam, lab, i), (np.nan,) * 4)[1] for i in analysis.INSTS]
+        ax.bar(np.arange(3) + (j - 2) * w, m, w, yerr=s, capsize=2, label=lab.split(':')[0].split(' (')[0],
+               color=plt.cm.viridis(j / 5), hatch=None if j == 0 else '//', edgecolor='white')
+    ax.set_xticks(range(3)); ax.set_xticklabels(analysis.INSTS); ax.set_title(fam + ' family')
+    ax.legend(ncol=5, fontsize=8, frameon=False)
+axs[0].set_ylabel('hypervolume (higher is better)'); plt.tight_layout(); plt.show()
 """)
 code("""
-# how the adaptive rules moved the parameters during the first run on L200
-fig, axs = plt.subplots(1, 3, figsize=(13, 3.2))
-for a, ls in [('NSGA-II', '--'), ('A-NSGA-II', '-')]:                 # hist[g][3] = mutation rate p_m
-    h = analysis.runs_of(R, 'L200', a)[0]['hist']
-    axs[0].plot([x[0] for x in h], [x[3] for x in h], ls, color=analysis.COL[a], label=a)
-axs[0].set_title('NSGA-II: mutation rate $p_m$'); axs[0].set_xlabel('generation'); axs[0].legend()
-for a, ls in [('ACS', '--'), ('A-ACS', '-'), ('A-ACS-r0', '-.')]:      # hist[t][3] = exploitation prob. r0
-    h = analysis.runs_of(R, 'L200', a)[0]['hist']
-    axs[1].plot([x[0] for x in h], [x[3] for x in h], ls, color=analysis.COL[a], label=a)
-axs[1].set_title('ACS: exploitation probability $r_0$'); axs[1].set_xlabel('iteration'); axs[1].legend()
-t = np.linspace(0, 1, 200)                                             # deterministic schedules of A-ACS
-axs[2].plot(t, 0.02 + 0.18 * np.exp(-5 * t), label=r'$\\rho(t)$ (A-ACS)')
-axs[2].plot(t, 0.1 + 0 * t, '--', label=r'$\\rho$ (ACS, fixed)')
-axs[2].plot(t, (0.5 + t) * 2 / 10, label=r'$\\beta(t)/10$ (A-ACS)')
-axs[2].set_title('ACS: evaporation and heuristic weight'); axs[2].set_xlabel('fraction of the run'); axs[2].legend(fontsize=8)
-plt.tight_layout(); plt.show()
+# Fig. 2: how p_m (NSGA-II) and r0 (ACS) moved during the run on DMM, mean over the runs
+analysis.fig_adapt(R, 'DMM'); plt.show()
 """)
 md("""
 **What we learn.**
-- **A-NSGA-II:** its mean HV is not higher than vanilla NSGA-II. But it **more than halves the spread between runs** on L200 and DMM, so it is more reliable, and it finds the largest fronts.
-- **A-ACS-r0:** it gains about **+27 % HV** on L100 over vanilla ACS ($p < 0.001$). It is equal on L200 and worse on DMM.
-- **Full A-ACS:** it helps less. The course rules for $\\rho(t)$ and $\\beta(t)$ push the colony towards exploitation, while the parameter study (Section 10) shows that this problem needs *more* exploration.
-- **Overall:** adaptation is worth adding when good settings are unknown, but the rule must move the parameter in the direction the problem needs.
+- **No version wins everywhere.** Six of the 24 differences from the vanilla versions are significant ($p<0.05$).
+- **ACS family:** a rule helps where it pushes the colony towards exploration, which is what the parameter study (Section 10) asks for.
+  - The $r_0$ trigger (v2) gains about **+27 % HV on L100** ($p<0.001$): it drops $r_0$ to its lower bound within about 1,000 evaluations.
+  - $\\rho(t)$ with $\\beta(t)$ (v1) gains about **+27 % on L200** ($p=0.008$).
+  - On DMM every adaptive ACS loses to vanilla: with one distant landfill, early exploitation of short arcs pays.
+- **NSGA-II family:** no adaptive version changes the mean HV significantly, except a 6 % loss of v3 on L100, whose rules drive $p_m$ down to 0.03. The self-adaptive $\\sigma_\\theta$ (v2) is the best version on DMM. Every adaptive version about **halves the spread between runs** on L200 and DMM, so adaptation buys reliability.
+- **Q-learning (v4):** it needs no hand-made rule. It learns to keep $p_m$ near 0.15 (best mean on L100) and $r_0$ near 0.6, the region the parameter study favours. With only 200–400 decisions per run it matches the vanilla versions on the Lan data, but it does not beat the best hand-made rule and loses on DMM.
 """)
 
 # ---------------------------------------------------------------- 10 sweep
 md("""
-## 10. Parameter study and ablation of the adaptive rules (L100, 5 runs each)
+## 10. Parameter study and ablation of the adaptive rules (L100, 5 runs each; summarised in the "Effect of the parameters" paragraph of the paper)
 **Parameter study.** One parameter at a time is changed around its default:
 - NSGA-II: $p_m$, $p_c$ and the population size;
 - ACS: $\\rho$, $r_0$, $\\beta$ and the number of ants.
@@ -449,7 +461,7 @@ sw.sort_values(['algo', 'HV'], ascending=[True, False])       # best setting of 
 
 # ---------------------------------------------------------------- 11 case study
 md("""
-## 11. Case study: routes (Fig. 2 of the paper) and the match-day scenario
+## 11. Case study: routes (Fig. 3 of the paper) and the match-day scenario
 From all Dammam runs we take two plans:
 - the **cheapest** plan (lowest $Z_1$);
 - the **greenest** plan (lowest $Z_2$).
@@ -535,10 +547,10 @@ m
 md("""
 ## 13. Summary of findings
 1. **NSGA-II vs. ACS:** the NSGA-II family beats the ACS family on all three instances. Its hypervolume is 1.8–2.4× higher, its fronts hold about twice as many plans, and it is 1.4–2.6× faster for the same budget.
-2. **Vanilla vs. adaptive:** adaptation helps when the rule fits the problem.
-   - The performance-triggered $r_0$ improves ACS by about 27 % on L100.
-   - A-NSGA-II more than halves the run-to-run variance.
-   - Rules that force exploitation over time ($\\rho(t)$, $\\beta(t)$) do not help here.
+2. **Vanilla vs. adaptive (v1–v4):** adaptation helps when it pushes the search the way the problem needs.
+   - The $r_0$ trigger improves ACS by about 27 % on L100, and $\\rho(t)$ with $\\beta(t)$ by about 27 % on L200.
+   - Every adaptive NSGA-II about halves the run-to-run spread on L200 and DMM.
+   - Q-learning learns sensible parameter values without a hand-made rule and matches the vanilla versions on the Lan data.
 3. **Cost vs. CO$_2$:** on the Lan data, a 1.4 % higher cost cuts CO$_2$ by 7.6 %. In Dammam, the long haul to a single landfill leaves a narrow trade-off.
 4. **Match day:** an Asian Cup match adds about 11 % to the cost and 16 % to the CO$_2$, plus one truck and four extra landfill trips.
 
@@ -548,10 +560,10 @@ md("""
 | File | Content |
 |---|---|
 | `wcvrp.py` | instance, decoder, objectives, 2-opt |
-| `algos.py` | NSGA-II, ACS and their adaptive versions |
+| `algos.py` | NSGA-II, ACS and their adaptive versions, including Q-learning control |
 | `dammam.py` | case instance |
 | `exp.py` | experiment runner |
-| `analysis.py` | metrics and figures |
+| `analysis.py` | metrics, Table IV (versions v1–v4) and figures |
 | `viz.py` | maps |
 
 **Seeds:** every run is seeded with `numpy.random.default_rng(seed)`. Runtimes depend on the machine.

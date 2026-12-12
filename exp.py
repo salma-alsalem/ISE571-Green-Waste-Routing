@@ -54,6 +54,16 @@ def jobs(name):
         kw = make('A-ACS', adaptive=False, adapt_r0=True)
         J += [('L100', 'A-ACS', 'r0_only', kw, s) for s in range(5, 10)]
         J += [(k, 'A-ACS', 'r0_only', kw, s) for k in ['L200', 'DMM'] for s in range(10)]
+    if name == 'v123':      # single-rule adaptive versions on every instance (5 runs)
+        for k in ['L200', 'DMM']:
+            J += [(k, 'A-NSGA-II', 'pm_only', make('A-NSGA-II', adaptive=False, adapt_pm=True), s) for s in range(5)]
+            J += [(k, 'A-NSGA-II', 'theta_only', make('A-NSGA-II', adaptive=False, adapt_theta=True), s) for s in range(5)]
+        for k in ['L100', 'L200', 'DMM']:
+            J += [(k, 'A-ACS', 'time_only', make('A-ACS', adaptive=False, adapt_rho=True, adapt_beta=True), s) for s in range(5)]
+    if name == 'ql':        # Q-learning parameter control (10 runs)
+        for k in ['L100', 'L200', 'DMM']:
+            J += [(k, 'A-NSGA-II', 'ql', make('A-NSGA-II', adaptive=False, ql=True), s) for s in range(10)]
+            J += [(k, 'A-ACS', 'ql', make('A-ACS', adaptive=False, ql=True), s) for s in range(10)]
     if name == 'event':
         for algo in ['A-NSGA-II', 'ACS']:
             J += [('DMMEV', algo, 'base', make(algo), s) for s in range(5)]

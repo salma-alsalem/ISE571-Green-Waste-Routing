@@ -101,7 +101,8 @@ def nn_tour(inst, start, rng=None, noise=0.0):
 
 # ---------------- NSGA-II (plain / adaptive) ----------------
 def nsga2(inst, pop=60, gens=150, pc=0.9, pm=0.2, adaptive=False, seed=0,
-          seed_frac=0.2, log=False, time_limit=None, adapt_pm=None, adapt_theta=None, ls=0.2):
+          seed_frac=0.2, log=False, time_limit=None, adapt_pm=None, adapt_theta=None, ls=0.2,
+          ql=False, ql_alpha=0.1, ql_gamma=0.9, ql_eps=0.2):
     """adaptive=True uses the two parameter-control schemes of Lecture 14:
     (i) deterministic decay of the mutation rate, pm(t) = pm0 * (1 - 0.9 t/T), and
     (ii) feedback (1/5 success rule): if more than 1/5 of the offspring enter the
@@ -118,8 +119,14 @@ def nsga2(inst, pop=60, gens=150, pc=0.9, pm=0.2, adaptive=False, seed=0,
     F = np.array([objectives(inst, x, th) for x, th in zip(P, TH)])
     pm_t, hist = pm, []
     archF, archX = pareto_filter(F, list(zip(P, TH)))
+    if ql:   # Q-learning parameter control: actions = mutation-rate levels
+        QA = np.array([0.05, 0.1, 0.2, 0.4, 0.6]); QT = np.zeros((8, len(QA)))
+        stag, best_sum, state = 0, archF[:, 0].min() + archF[:, 1].min(), 0
     t0 = time.time()
     for g in range(gens):
+        if ql:
+            act = rng.integers(len(QA)) if rng.random() < ql_eps else int(np.argmax(QT[state]))
+            pm_t = float(QA[act])
         fronts = nondominated_sort(F)
         rank = np.empty(len(P), int)
         cd = np.empty(len(P))
@@ -165,6 +172,13 @@ def nsga2(inst, pop=60, gens=150, pc=0.9, pm=0.2, adaptive=False, seed=0,
             success = sum(i >= pop for i in fronts[0]) / pop      # share of offspring that are non-dominated
             pm_t = min(0.9, pm_t * 1.2) if success > 0.2 else max(0.01, pm_t / 1.2)
         archF, archX = pareto_filter(np.vstack([archF, FQ]), archX + list(zip(Q, QTH)))
+        if ql:   # reward = share of offspring in the first front; state = (stagnation bin, phase)
+            reward = sum(i >= pop for i in fronts[0]) / pop
+            cur = archF[:, 0].min() + archF[:, 1].min()
+            stag = 0 if cur < best_sum - 1e-9 else stag + 1; best_sum = min(best_sum, cur)
+            nstate = min(stag, 3) * 2 + (g >= gens // 2)
+            QT[state, act] += ql_alpha * (reward + ql_gamma * QT[nstate].max() - QT[state, act])
+            state = nstate
         P, F = [R[i] for i in new], FR[new]
         TH, SG = [RTH[i] for i in new], [RSG[i] for i in new]
         hist.append((g, archF[:, 0].min(), archF[:, 1].min(), pm_t, time.time() - t0, archF.copy()))
@@ -176,7 +190,7 @@ def nsga2(inst, pop=60, gens=150, pc=0.9, pm=0.2, adaptive=False, seed=0,
 # ---------------- multi-objective ACS (plain / adaptive) ----------------
 def acs(inst, ants=30, iters=150, alpha=1.0, beta=2.0, rho=0.1, r0=0.9, xi=0.1, adaptive=False, ls=0.2,
         seed=0, log=False, time_limit=None, adapt_rho=None, adapt_beta=None, adapt_r0=None,
-        beta_range=(0.5, 1.5)):
+        beta_range=(0.5, 1.5), ql=False, ql_alpha=0.1, ql_gamma=0.9, ql_eps=0.2):
     """Multi-objective Ant Colony System building giant-tour permutations.
     Two pheromone matrices (cost, CO2); each ant k uses a weight lam_k in [0,1] to
     mix them (Iredi et al.). Heuristic: 1/distance for cost and 1/(distance*load
@@ -202,8 +216,14 @@ def acs(inst, ants=30, iters=150, alpha=1.0, beta=2.0, rho=0.1, r0=0.9, xi=0.1, 
     adapt_r0 = adaptive if adapt_r0 is None else adapt_r0
     rho_t, beta_t, r0_t = rho, beta, r0
     best_prev, hist = np.inf, []
+    if ql:   # Q-learning parameter control: actions = exploitation-rate (r0) levels
+        QA = np.array([0.5, 0.7, 0.9, 0.98]); QT = np.zeros((8, len(QA)))
+        stag, best_sum, state = 0, np.inf, 0
     t0 = time.time()
     for it in range(iters):
+        if ql:
+            act = rng.integers(len(QA)) if rng.random() < ql_eps else int(np.argmax(QT[state]))
+            r0_t = float(QA[act])
         if adapt_rho:                                    # rho(t) = rho_min + (rho_max - rho_min) e^(-lambda t)
             rho_t = 0.02 + (0.2 - 0.02) * np.exp(-5 * it / iters)
         if adapt_beta:                                   # beta(t) = b_start + (b_end - b_start) t / T
@@ -248,6 +268,14 @@ def acs(inst, ants=30, iters=150, alpha=1.0, beta=2.0, rho=0.1, r0=0.9, xi=0.1, 
             score = f1min + f2min
             r0_t = min(0.98, r0_t + 0.02) if score < best_prev - 1e-9 else max(0.5, r0_t - 0.02)
             best_prev = min(best_prev, score)
+        if ql:   # reward = share of this iteration's ants that entered the archive
+            inA = sum(any(np.allclose(f, a) for a in archF) for f in Fs)
+            reward = inA / ants
+            cur = f1min + f2min
+            stag = 0 if cur < best_sum - 1e-9 else stag + 1; best_sum = min(best_sum, cur)
+            nstate = min(stag, 3) * 2 + (it >= iters // 2)
+            QT[state, act] += ql_alpha * (reward + ql_gamma * QT[nstate].max() - QT[state, act])
+            state = nstate
         hist.append((it, f1min, f2min, r0_t, time.time() - t0, archF.copy()))
         if time_limit and time.time() - t0 > time_limit:
             break
