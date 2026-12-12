@@ -171,14 +171,14 @@ def load_packed(path_or_url="results/results.pkl.gz"):
 
 # ---------------- Table V: vanilla vs. adaptive versions v1-v4 ----------------
 VERSIONS = [
-    ("NSGA-II", [("vanilla (fixed $p_m$, $\\theta$)", "NSGA-II", "base"),
-                 ("v1: $p_m$ decay + 1/5 rule", "A-NSGA-II", "pm_only"),
-                 ("v2: self-adaptive $\\sigma_\\theta$", "A-NSGA-II", "theta_only"),
+    ("NSGA-II", [("vanilla (fixed pₘ, θ)", "NSGA-II", "base"),
+                 ("v1: pₘ decay + 1/5 rule", "A-NSGA-II", "pm_only"),
+                 ("v2: self-adaptive σθ", "A-NSGA-II", "theta_only"),
                  ("v3: all rules (A-NSGA-II)", "A-NSGA-II", "base"),
                  ("v4: Q-learning (QL-NSGA-II)", "A-NSGA-II", "ql")]),
-    ("ACS", [("vanilla (fixed $\\rho,\\beta,r_0$)", "ACS", "base"),
-             ("v1: $\\rho(t)$ and $\\beta(t)$", "A-ACS", "time_only"),
-             ("v2: $r_0$ trigger (A-ACS-r0)", "A-ACS", "r0_only"),
+    ("ACS", [("vanilla (fixed ρ, β, r₀)", "ACS", "base"),
+             ("v1: ρ(t) and β(t)", "A-ACS", "time_only"),
+             ("v2: r₀ trigger (A-ACS-r0)", "A-ACS", "r0_only"),
              ("v3: all rules (A-ACS)", "A-ACS", "base"),
              ("v4: Q-learning (QL-ACS)", "A-ACS", "ql")]),
 ]
